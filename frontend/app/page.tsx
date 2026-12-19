@@ -45,6 +45,10 @@ const getApiBaseUrl = () => {
   return "http://127.0.0.1:8000";
 };
 
+const streamlitUrl =
+  process.env.NEXT_PUBLIC_STREAMLIT_URL ||
+  (process.env.NODE_ENV === "development" ? "http://localhost:8501" : null);
+
 export default function Home() {
   const [apiUrl] = useState(getApiBaseUrl);
   const [apiConnected, setApiConnected] = useState<boolean | null>(null);
@@ -161,17 +165,19 @@ export default function Home() {
               </span>
             </div>
 
-            <a
-              href="http://localhost:8501"
-              target="_blank"
-              rel="noreferrer"
-              className="px-3.5 py-1.5 rounded-lg bg-[#00A6FF] hover:bg-[#0090e0] text-slate-950 font-semibold text-xs tracking-wide transition-all shadow-md shadow-cyan-500/10 flex items-center gap-1.5"
-            >
-              Streamlit Portal
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
+            {streamlitUrl && (
+              <a
+                href={streamlitUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-1.5 rounded-lg bg-[#00A6FF] hover:bg-[#0090e0] text-slate-950 font-semibold text-xs tracking-wide transition-all shadow-md shadow-cyan-500/10 flex items-center gap-1.5"
+              >
+                Streamlit Portal
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            )}
           </div>
         </div>
       </header>

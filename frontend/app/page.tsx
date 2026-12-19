@@ -49,8 +49,11 @@ const streamlitUrl =
   process.env.NEXT_PUBLIC_STREAMLIT_URL ||
   (process.env.NODE_ENV === "development" ? "http://localhost:8501" : null);
 
+const apiDisplayUrl =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "/api (same origin)");
+
 export default function Home() {
-  const [apiUrl] = useState(getApiBaseUrl);
   const [apiConnected, setApiConnected] = useState<boolean | null>(null);
   const [kpis, setKpis] = useState<KPIs | null>(null);
   const [students, setStudents] = useState<Student[]>([]);
@@ -414,8 +417,10 @@ export default function Home() {
             Learnlytics AI &copy; 2026. Designed for transparent, human-centered student analytics.
           </div>
           <div className="flex gap-6 text-slate-400">
-            <span>FastAPI Backend: <code className="text-cyan-400">{apiUrl}</code></span>
-            <span>Streamlit Portal: <code className="text-cyan-400">http://localhost:8501</code></span>
+            <span>FastAPI Backend: <code className="text-cyan-400">{apiDisplayUrl}</code></span>
+            {streamlitUrl && (
+              <span>Streamlit Portal: <code className="text-cyan-400">{streamlitUrl}</code></span>
+            )}
           </div>
         </div>
       </footer>
